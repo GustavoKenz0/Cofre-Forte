@@ -3,6 +3,8 @@ package contaBancaria;
 import agencia.Agencia;
 import cliente.Cliente;
 
+import static agencia.Agencia.TAXA_SAQUE;
+
 public class ContaBancaria {
     private String numeroConta;
     private double saldo;
@@ -16,7 +18,13 @@ public class ContaBancaria {
 
     //SACAR
     public boolean sacar(double valor){
-        return false;
+        if (this.saldo >= valor + TAXA_SAQUE){
+            this.saldo -= valor + TAXA_SAQUE;
+            return true;
+        } else {
+            System.out.println("Saldo insuficiente");
+            return false;
+        }
         }
 
     //CONSTRUTOR
@@ -26,6 +34,7 @@ public class ContaBancaria {
         this.titular = titular;
         this.agencia = agencia;
 
+        agencia.registrarNovaConta();
     }
 
     //GETTERS
